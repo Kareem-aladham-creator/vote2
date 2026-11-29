@@ -122,7 +122,7 @@ render();
     const cred=await signInAnonymously(getAuth(app));
     myId=cred.user.uid;
     status('Connecting… (loading votes)');
-    fs=getFirestore(app);
+    fs=getFirestore(app,'default');
     onSnapshot(collection(fs,'ballots'),snap=>{
       const c={a:0,b:0}; let m=null;
       snap.docs.forEach(x=>{
